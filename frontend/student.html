@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AttendX Student — Mark your attendance using location">
+    <title>AttendX — Mark Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">📍</span>
+            <span class="text-gradient">AttendX</span>
+        </a>
+        <div class="navbar-actions">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">S</div>
+                <span id="userName">Student</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container container-narrow" style="padding-top: 40px;">
+        <!-- Session ID Input -->
+        <div class="card mb-24">
+            <h3 class="mb-16">🔗 Join Session</h3>
+            <div class="form-group">
+                <label class="form-label" for="sessionInput">Session ID</label>
+                <input type="text" class="form-input" id="sessionInput" placeholder="Paste session ID from teacher">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="joinSession()">Join Session</button>
+        </div>
+
+        <!-- Attendance Status -->
+        <div class="card" id="attendanceCard" style="display: none;">
+            <h3 class="mb-8 text-center">📡 Session Active</h3>
+            <p class="text-secondary text-center mb-24" id="sessionSubject">—</p>
+
+            <div class="status-indicator" id="statusView">
+                <div class="status-icon pending" id="statusIcon">📍</div>
+                <h2 id="statusText" class="mb-8">Ready to Mark</h2>
+                <p class="text-secondary" id="statusSubtext">Click below to share your location and mark attendance</p>
+            </div>
+
+            <button class="btn btn-success btn-block btn-lg mt-16" id="markBtn" onclick="markAttendance()">
+                📍 Mark My Attendance
+            </button>
+
+            <div id="resultInfo" class="mt-16 hidden" style="text-align: center;">
+                <p class="text-muted" style="font-size: 0.85rem;">Distance from session center: <strong
+                        id="distanceValue">—</strong></p>
+            </div>
+        </div>
+
+        <!-- Already Marked -->
+        <div class="card hidden" id="alreadyMarkedCard">
+            <div class="status-indicator">
+                <div class="status-icon present">✓</div>
+                <h2 class="mb-8">Attendance Recorded</h2>
+                <p class="text-secondary">Your attendance has been successfully submitted for this session.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+
+</html>

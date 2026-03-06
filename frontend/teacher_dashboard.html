@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AttendX Teacher Dashboard — Manage sessions and attendance">
+    <title>AttendX — Teacher Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">📍</span>
+            <span class="text-gradient">AttendX</span>
+        </a>
+        <div class="navbar-actions">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">T</div>
+                <span id="userName">Teacher</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container container-wide" style="padding-top: 24px;">
+        <!-- Stats Row -->
+        <div class="stat-row" id="statsRow">
+            <div class="stat-card">
+                <div class="stat-label">Active Session</div>
+                <div class="stat-value gradient" id="statSession">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Students Present</div>
+                <div class="stat-value gradient" id="statPresent">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Submissions</div>
+                <div class="stat-value gradient" id="statTotal">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Session Radius</div>
+                <div class="stat-value gradient" id="statRadius">—</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left: Session Control -->
+            <div>
+                <div class="card" id="sessionControlCard">
+                    <h3 class="mb-16">📡 Session Control</h3>
+
+                    <div id="noSessionView">
+                        <form onsubmit="startSession(event)">
+                            <div class="form-group">
+                                <label class="form-label">Subject Name</label>
+                                <input type="text" class="form-input" id="subjectInput"
+                                    placeholder="e.g. Data Structures" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Detection Radius (meters)</label>
+                                <input type="number" class="form-input" id="radiusInput" value="100" min="10" max="1000"
+                                    required>
+                            </div>
+                            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 16px;">
+                                📍 Your current location will be used as the session center.
+                            </p>
+                            <button type="submit" class="btn btn-success btn-block" id="startBtn">
+                                ▶ Start Session
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="activeSessionView" class="hidden">
+                        <div class="session-card active-session">
+                            <div class="flex items-center justify-between">
+                                <h4 id="activeSubject">—</h4>
+                                <span class="badge badge-active">● LIVE</span>
+                            </div>
+                            <div class="session-meta">
+                                <span>📍 <span id="activeLocation">—</span></span>
+                                <span>📏 <span id="activeRadius">—</span>m</span>
+                                <span>🕐 <span id="activeTime">—</span></span>
+                            </div>
+                        </div>
+                        <div class="flex gap-8 mt-16">
+                            <button class="btn btn-danger btn-block" onclick="stopSession()">⏹ End Session</button>
+                        </div>
+                        <div class="mt-16">
+                            <p class="text-muted" style="font-size: 0.85rem;">Share this Session ID with students:</p>
+                            <div class="flex gap-8 mt-8 items-center">
+                                <input type="text" class="form-input" id="sessionIdDisplay" readonly
+                                    style="font-family: monospace; font-size: 0.85rem;">
+                                <button class="btn btn-secondary btn-sm" onclick="copySessionId()">📋</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session History -->
+                <div class="card mt-20">
+                    <h3 class="mb-16">📚 Session History</h3>
+                    <div id="sessionHistory">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📂</div>
+                            <p>No past sessions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Attendance Table -->
+            <div>
+                <div class="card">
+                    <div class="flex items-center justify-between mb-16">
+                        <h3>📋 Attendance</h3>
+                        <div class="flex gap-8">
+                            <button class="btn btn-primary btn-sm" onclick="showPresentRollNos()">🎯 Present Roll
+                                Nos</button>
+                            <button class="btn btn-secondary btn-sm" onclick="refreshAttendance()">🔄 Refresh</button>
+                        </div>
+                    </div>
+
+                    <div id="attendanceContent">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📝</div>
+                            <p>Start a session to see attendance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Present Roll Numbers Modal -->
+    <div class="modal-overlay" id="rollModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🎯 Present Roll Numbers</h3>
+                <button class="modal-close" onclick="closeModal('rollModal')">✕</button>
+            </div>
+            <p class="text-secondary mb-16">Students marked as present in the current session:</p>
+            <div class="roll-list" id="rollList">
+                <p class="text-muted">No data</p>
+            </div>
+            <div class="mt-16">
+                <p class="text-muted" style="font-size: 0.85rem;">Total: <strong id="rollCount">0</strong> students</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/teacher.js"></script>
+</body>
+
+</html>

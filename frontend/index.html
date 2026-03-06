@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AttendX — Smart Attendance Management System with KNN proximity detection">
+    <title>AttendX — Smart Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="auth-layout">
+        <div class="auth-card card card-glow" id="authCard">
+            <!-- Header -->
+            <div class="auth-header">
+                <a href="/" class="logo">
+                    <span class="logo-icon">📍</span>
+                    <span class="text-gradient">AttendX</span>
+                </a>
+                <p class="text-secondary mt-8">Smart attendance with location intelligence</p>
+            </div>
+
+            <!-- Role Tabs -->
+            <div class="role-tabs" id="roleTabs">
+                <button class="role-tab active" data-role="student" onclick="switchRole('student')">🎓 Student</button>
+                <button class="role-tab" data-role="teacher" onclick="switchRole('teacher')">👨‍🏫 Teacher</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email Address</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="you@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+                    Sign In
+                </button>
+                <div class="auth-toggle">
+                    Don't have an account? <a href="#" onclick="toggleForm('register')">Register</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label" for="regName">Full Name</label>
+                    <input type="text" class="form-input" id="regName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="regEmail">Email Address</label>
+                    <input type="email" class="form-input" id="regEmail" placeholder="you@university.edu" required>
+                </div>
+                <div class="form-group" id="rollNoGroup">
+                    <label class="form-label" for="regRollNo">Roll Number</label>
+                    <input type="text" class="form-input" id="regRollNo" placeholder="CS2024001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">Password</label>
+                    <input type="password" class="form-input" id="regPassword" placeholder="Min. 6 characters" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="regBtn">
+                    Create Account
+                </button>
+                <div class="auth-toggle">
+                    Already have an account? <a href="#" onclick="toggleForm('login')">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
